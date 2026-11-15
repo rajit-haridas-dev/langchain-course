@@ -17,7 +17,7 @@ def main():
 
     Musk is a supporter of global far-right politics and has been a prominent figure in public debate around technology and government policy.
 
-    Musk was the largest donor in the 2024 United States presidential election....
+    Musk was the largest donor in the 2024 United States presidential election....just kidding!!!!.
     """
 
     summary_template = """
