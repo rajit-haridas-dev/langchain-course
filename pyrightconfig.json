@@ -1,0 +1,12 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "Exercise_001",
+      "extraPaths": ["Exercise_001/.venv/Lib/site-packages"]
+    },
+    {
+      "root": "Exercise_002",
+      "extraPaths": ["Exercise_002/.venv/Lib/site-packages"]
+    }
+  ]
+}
