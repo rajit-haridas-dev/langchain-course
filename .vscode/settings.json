@@ -3,5 +3,6 @@
   "python.analysis.extraPaths": [
     "${workspaceFolder}/Exercise_001/.venv/Lib/site-packages",
     "${workspaceFolder}/Exercise_002/.venv/Lib/site-packages"
-  ]
+  ],
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }
