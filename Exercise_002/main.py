@@ -7,8 +7,13 @@ from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_openai import ChatOpenAI
 
+import json
 import os
 from importlib import import_module
+
+from tavily import TavilyClient
+
+tavily = TavilyClient()
 
 # Load environment variables from a .env file
 try:
@@ -31,7 +36,7 @@ def search(query: str) -> str:
     """
 
     print(f"Searching for: {query}")
-    return "Tokyo weather is sunny!"
+    return json.dumps(tavily.search(query=query))
 
 # Initialize the Google Generative AI LLM instance
 llm = ChatGoogleGenerativeAI(
