@@ -33,15 +33,6 @@ def search(query: str) -> str:
     print(f"Searching for: {query}")
     return "Tokyo weather is sunny!"
 
-    # response = llm.invoke(query)
-    # if isinstance(response.content, list):
-    #     return "".join(
-    #         block.get("text", "")
-    #         for block in response.content
-    #         if isinstance(block, dict)
-    #     )
-    # return response.content
-
 # Initialize the Google Generative AI LLM instance
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
@@ -62,24 +53,8 @@ def main():
     print("Hello from exercise-002!")
 
 # Invoke the agent with a human message containing the query
-    result = agent.invoke({"messages":[HumanMessage(content="What is the weather in Tokyo?")]})
+    result = agent.invoke({"messages":[HumanMessage(content="What is the weather in Bangalore?")]})
     print(result)
-
-
-# response = llm.invoke(
-#     "Explain SAP RAP in simple terms"
-# )
- 
-# if isinstance(response.content, list):
-#     text = "".join(
-#         block.get("text", "")
-#         for block in response.content
-#         if isinstance(block, dict)
-#     )
-# else:
-#     text = response.content
-
-# print(text)
 
 # Entry point of the script
 if __name__ == "__main__":
