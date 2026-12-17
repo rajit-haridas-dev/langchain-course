@@ -1,0 +1,24 @@
+[project]
+name = "exercise-004"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rajit-haridas", email = "rharidas@volvocars.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "black>=26.12.0",
+    "dotenv>=0.9.9",
+    "isort>=9.0.2",
+    "langchain>=1.7.0",
+    "langchain-openai>=1.8.10",
+    "langchain-tavily>=0.2.18",
+]
+
+[project.scripts]
+exercise-004 = "exercise_004:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
