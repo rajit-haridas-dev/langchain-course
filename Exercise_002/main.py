@@ -1,3 +1,7 @@
+from google import genai
+from langsmith import wrappers
+
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -53,13 +57,43 @@ agent = create_agent(
     tools=tools,
 )
 
-# Define the main function that will be executed when the script runs
+# # Define the main function that will be executed when the script runs
 def main():
     print("Hello from exercise-002!")
 
-# Invoke the agent with a human message containing the query
-    result = agent.invoke({"messages":[HumanMessage(content="What is the weather in Bangalore?")]})
-    print(result)
+# genai.Client() reads GOOGLE_API_KEY / GEMINI_API_KEY from the environment
+    gemini_client = genai.Client()
+
+    # Wrap the Gemini client to enable LangSmith tracing
+    client = wrappers.wrap_gemini(
+        gemini_client,
+        tracing_extra={
+            "tags": ["gemini", "python"],
+            "metadata": {
+                "integration": "google-genai",
+            },
+        },
+    )
+
+    result = agent.invoke({"messages": [HumanMessage(content="find top 5 restaurants in Bangalore")]})
+    if not result:
+        print("No results found.")
+    else:
+        print("success")
+
+    # Make a traced Gemini call
+    # response = client.models.generate_content(
+    #     model="gemini-3.5-flash-lite",
+    #     # contents= ["What is the weather in Paris?"],
+    #     # contents= [agent.invoke({"messages":[HumanMessage(content="find top 3 highest paying langchain jobs in india")]})],
+
+    #     contents= [result]
+    # )
+    # print(response)
+
+# # Invoke the agent with a human message containing the query
+#     result = agent.invoke({"messages":[HumanMessage(content="What is the weather in Bangalore?")]})
+#     print(result)
 
 # Entry point of the script
 if __name__ == "__main__":
