@@ -15,9 +15,11 @@ import json
 import os
 from importlib import import_module
 
-from tavily import TavilyClient
+# # Initialize the Tavily client for search functionality
+# from tavily import TavilyClient
+# tavily = TavilyClient()
 
-tavily = TavilyClient()
+from langchain_tavily import TavilySearch
 
 # Load environment variables from a .env file
 try:
@@ -27,20 +29,20 @@ except ModuleNotFoundError as exc:
         "Install the integration with `python -m pip install langchain-google-genai`."
     ) from exc
 
-# Define a search tool that can be used by the agent
-@tool
-def search(query: str) -> str:
-    """
-    Tool that searches over the internet
-    Args:
-        query: The query to search for.
+# # Define a search tool that can be used by the agent
+# @tool
+# def search(query: str) -> str:
+#     """
+#     Tool that searches over the internet
+#     Args:
+#         query: The query to search for.
 
-    Returns:
-        The search result.
-    """
+#     Returns:
+#         The search result.
+# #     """
 
-    print(f"Searching for: {query}")
-    return json.dumps(tavily.search(query=query))
+#     print(f"Searching for: {query}")
+#     return json.dumps(tavily.search(query=query))
 
 # Initialize the Google Generative AI LLM instance
 llm = ChatGoogleGenerativeAI(
@@ -49,7 +51,8 @@ llm = ChatGoogleGenerativeAI(
 )
 
 # Define the tools that the agent can use and create the agent instance
-tools = [search]
+tavily_search = TavilySearch(max_results=5)
+tools = [tavily_search]
 
 # Create the agent instance with the defined tools and LLM
 agent = create_agent(
