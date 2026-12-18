@@ -1,3 +1,6 @@
+from typing import List
+from pydantic import BaseModel, Field
+
 from google import genai
 from langsmith import wrappers
 
@@ -16,6 +19,17 @@ import os
 from importlib import import_module
 
 from langchain_tavily import TavilySearch
+
+class Source(BaseModel):
+    """Schema representing a source for search results."""
+
+    url: str = Field(description="URL of the source")
+
+class AgentResponse(BaseModel):
+    """Schema for the agent's response with answer and sources."""
+
+    answer: str = Field(description="The answer provided by the agent")
+    sources: List[Source] = Field(default_factory=list, description="List of sources for the answer")
 
 # Load environment variables from a .env file
 try:
@@ -39,6 +53,7 @@ tools = [tavily_search]
 agent = create_agent(
     model=llm,
     tools=tools,
+    response_format=AgentResponse
 )
 
 # # Define the main function that will be executed when the script runs
@@ -59,7 +74,7 @@ def main():
         },
     )
 
-    result = agent.invoke({"messages": [HumanMessage(content="find top 5 restaurants in Bangalore")]})
+    result = agent.invoke({"messages": [HumanMessage(content="search top 3 breweries in Koramangala, Bangalore")]})
     if not result:
         print("No results found.")
     else:
